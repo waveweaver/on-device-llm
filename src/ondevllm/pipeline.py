@@ -108,6 +108,7 @@ def quality(models: dict[str, Path], test_txt: Path, fp16: Path) -> pd.DataFrame
     df = pd.DataFrame(rows)
     RES.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False)
+    base.unlink()  # ~3 GB of saved fp16 logits, only needed while scoring
     return df
 
 

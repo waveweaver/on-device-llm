@@ -21,7 +21,7 @@ WIKITEXT_FILES = {"test": "test-00000-of-00001.parquet",
                   "train": "train-00000-of-00001.parquet"}
 
 CTX = 512  # perplexity context
-PPL_CHUNKS = 150  # 150 x 512 tokens of the WikiText-2 test set
+PPL_CHUNKS = 40  # 40 x 512 = 20,480 tokens of the WikiText-2 test set (fp16 logits: ~3 GB)
 IMATRIX_CHUNKS = 100  # calibration text: first 100 x 512 tokens of WikiText-2 *train*
 THREADS = [1, 4, 8]
 

@@ -1,0 +1,15 @@
+file,bits_per_weight,fallback_tensors
+own-q2_k-imat,5.1953,145
+own-q2_k,5.1953,145
+own-q3_k_m-imat,5.4093,145
+own-q3_k_m,5.4093,145
+own-q4_0-imat,5.3776,1
+own-q4_0,5.3672,1
+own-q4_k_m-imat,6.1628,145
+own-q4_k_m,6.1628,145
+own-q5_k_m-imat,6.5537,145
+own-q5_k_m,6.5537,145
+own-q6_k-imat,8.1811,145
+own-q6_k,8.1811,145
+own-q8_0-imat,8.5027,0
+own-q8_0,8.5027,0

@@ -1,0 +1,101 @@
+{
+  "llama_cpp_build": "b12909",
+  "hf_repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "ctx": 512,
+  "ppl_chunks": 40,
+  "imatrix_chunks": 100,
+  "machine": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "os": "Windows-11-10.0.26300-SP0",
+  "models": {
+    "qwen-fp16": {
+      "file": "qwen2.5-0.5b-instruct-fp16.gguf",
+      "bytes": 1266425696,
+      "sha256": "8e0ae26000627ed62de0e78e41860af70094558b9d2913385c842a6aa06cf3fc"
+    },
+    "qwen-q8_0": {
+      "file": "qwen2.5-0.5b-instruct-q8_0.gguf",
+      "bytes": 675710816,
+      "sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e"
+    },
+    "qwen-q4_k_m": {
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "bytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    },
+    "qwen-q2_k": {
+      "file": "qwen2.5-0.5b-instruct-q2_k.gguf",
+      "bytes": 415182688,
+      "sha256": "9ee36184e616dfc76df4f5dd66f908dbde6979524ae36e6cefb67f532f798cb8"
+    },
+    "own-q2_k-imat": {
+      "file": "own-q2_k-imat.gguf",
+      "bytes": 415182912,
+      "sha256": "8f9ae40c95f7a8756d4aee34ac23791f39dc375446f3d31ca58b5d298bb6057f"
+    },
+    "own-q2_k": {
+      "file": "own-q2_k.gguf",
+      "bytes": 415182688,
+      "sha256": "a4e04f3a8d9ceebdb0a66b74ccaf3ed78a77bf124e839509fc5f3a98dd97ef9b"
+    },
+    "own-q3_k_m-imat": {
+      "file": "own-q3_k_m-imat.gguf",
+      "bytes": 432042048,
+      "sha256": "e7b2a8682750bfcb180c5444ce2add67e0aff68f45ae13deeedcfc6d74e28e1c"
+    },
+    "own-q3_k_m": {
+      "file": "own-q3_k_m.gguf",
+      "bytes": 432041824,
+      "sha256": "345d93eec761668c88b7ad81452698495fce4000bba1b8149d2d24ecba21c2bf"
+    },
+    "own-q4_0-imat": {
+      "file": "own-q4_0-imat.gguf",
+      "bytes": 429547584,
+      "sha256": "68124f5e2b08dc2a4f9742636c8c19a0d30d4aa00d2902ac1ca7f903d76309d2"
+    },
+    "own-q4_0": {
+      "file": "own-q4_0.gguf",
+      "bytes": 428730208,
+      "sha256": "105cea7000558d2321ed5ff4ac67645c6cf43077604fa2180504010c59add5b8"
+    },
+    "own-q4_k_m-imat": {
+      "file": "own-q4_k_m-imat.gguf",
+      "bytes": 491400256,
+      "sha256": "9fdf9f68277ee0d84637297ab37d2460470d503974784574a00103cdeac987ff"
+    },
+    "own-q4_k_m": {
+      "file": "own-q4_k_m.gguf",
+      "bytes": 491400032,
+      "sha256": "e367f9277d5bd544cc5e8432ee87b7498574df40e8f0784793e2288e9229b971"
+    },
+    "own-q5_k_m-imat": {
+      "file": "own-q5_k_m-imat.gguf",
+      "bytes": 522186816,
+      "sha256": "1402d7b8161090c987ac27eab2716d5f2182f53bde981a80a2ccef00a55c1d83"
+    },
+    "own-q5_k_m": {
+      "file": "own-q5_k_m.gguf",
+      "bytes": 522186592,
+      "sha256": "d30083a13f7f8e6f4a6b90603bb742f0d6cbacfe145860f43e32fd4b53c40530"
+    },
+    "own-q6_k-imat": {
+      "file": "own-q6_k-imat.gguf",
+      "bytes": 650379328,
+      "sha256": "ca64f5559fdad2a076b6c89540e3dbbab134c8964d0d393def0116162d569c0d"
+    },
+    "own-q6_k": {
+      "file": "own-q6_k.gguf",
+      "bytes": 650379104,
+      "sha256": "944faed860803bc65d3eb087b0c1b099afab8da69e01394d13c2b84061994c91"
+    },
+    "own-q8_0-imat": {
+      "file": "own-q8_0-imat.gguf",
+      "bytes": 675711040,
+      "sha256": "8ebb273fa91911eb4b66e4b23029a5ca221a5619664d8621bce84709152f36c7"
+    },
+    "own-q8_0": {
+      "file": "own-q8_0.gguf",
+      "bytes": 675710816,
+      "sha256": "51b344f6dbf12a9e0d7557453f1b115e72277727231b3198dc2f3e5331fb7616"
+    }
+  }
+}

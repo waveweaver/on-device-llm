@@ -28,3 +28,25 @@ def kl_divergence(text: str) -> dict[str, float]:
     if "mean_kld" not in out:
         raise ValueError("no KL-divergence summary in output")
     return out
+
+
+_BUILD = re.compile(r"\(build (\d+), commit ([0-9a-f]+)\)")
+_QUANT_BPW = re.compile(r"quant size\s*=\s*[0-9.]+ MiB \(\s*([0-9.]+) BPW\)")
+_FALLBACK = re.compile(r"^warning: (\S+)\s+- ncols\s+\d+ not divisible by \d+ "
+                       r"\(required for type\s+(\S+)\) -> falling back to\s+(\S+)", re.M)
+_TENSOR = re.compile(r"^\[\s*\d+/\s*\d+\]\s+(\S+)\s+- \[\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\]",
+                     re.M)
+
+
+def quantize_log(text: str) -> dict:
+    """Output of `llama-quantize`: llama.cpp build, bits per weight of the result, the tensors
+    that fell back to another type, and the shape of every input tensor (size-1 dims dropped)."""
+    m = _QUANT_BPW.search(text)
+    if not m:
+        raise ValueError("no quant size line in output")
+    b = _BUILD.search(text)
+    return {"build": b.group(1) if b else None, "commit": b.group(2) if b else None,
+            "bits_per_weight": float(m.group(1)),
+            "fallbacks": [(t, req, got) for t, req, got in _FALLBACK.findall(text)],
+            "shapes": {t[0]: [int(d) for d in t[1:] if int(d) > 1] or [1]
+                       for t in _TENSOR.findall(text)}}

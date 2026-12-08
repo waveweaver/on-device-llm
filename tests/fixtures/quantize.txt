@@ -1,0 +1,6 @@
+version: 1.1.0-dev (build 12909, commit 04586184c)
+warning: token_embd.weight                    - ncols    896 not divisible by 256 (required for type    q2_K) -> falling back to    q4_0
+warning: blk.0.attn_v.weight                  - ncols    896 not divisible by 256 (required for type    q4_K) -> falling back to    q5_0
+[   1/ 291] output.weight                        - [   896, 151936,      1,      1], type =    f16, converting to    q8_0 size = 259.66 MiB -> 137.94 MiB
+[   2/ 291] output_norm.weight                   - [   896,      1,      1,      1], type =    f32, size = 0.00 MiB
+llama_model_quantize_impl: quant size  =   390.28 MiB ( 5.1953 BPW)

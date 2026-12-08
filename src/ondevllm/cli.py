@@ -1,4 +1,5 @@
-"""``python -m ondevllm.cli <step>``: fetch | quantize | quality | speed | latency | report | all"""
+"""``python -m ondevllm.cli <step>``: fetch | quantize | bits | quality | speed | latency | report |
+all"""
 
 from __future__ import annotations
 
@@ -15,6 +16,8 @@ def main(argv: list[str] | None = None) -> None:
         text = P.fetch_text()
     if step in ("quantize", "all"):
         P.quantize_all(fp16, P.imatrix(fp16, text["train"]))
+    if step in ("bits", "all"):
+        P.bit_widths()
     models = P.all_models()
     if step in ("quality", "all"):
         P.quality(models, text["test"], fp16)

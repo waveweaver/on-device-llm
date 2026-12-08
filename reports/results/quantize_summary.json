@@ -1,0 +1,14 @@
+{
+  "llama_cpp_build": "12909",
+  "llama_cpp_commit": "04586184c",
+  "input_tensors": 291,
+  "input_weights": 630167424,
+  "token_embd_shape": [
+    896,
+    151936
+  ],
+  "token_embd_weights": 136134656,
+  "output_weights": 136134656,
+  "token_embd_share": 0.21602934524270173,
+  "token_embd_plus_output_share": 0.43205869048540346
+}

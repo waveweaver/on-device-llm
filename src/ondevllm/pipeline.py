@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import subprocess
 import time
 import urllib.request
@@ -82,6 +83,48 @@ def all_models() -> dict[str, Path]:
     m = {f"qwen-{k}": C.models_dir() / f for k, f in C.OFFICIAL.items()}
     m.update({p.stem: p for p in sorted((DATA / "quantized").glob("*.gguf"))})
     return m
+
+
+def bit_widths(log_dir: Path = DATA / "logs") -> pd.DataFrame:
+    """Actual bit widths of the own quantizations, from the `llama-quantize` logs that
+    `quantize_all` writes (data/logs/quantize-own-*.log). Writes bits_per_weight.csv (bits per
+    weight and number of fallback tensors per file), fallback_types.csv (requested -> actual
+    type, tensor counts) and quantize_summary.json (llama.cpp build and the weight counts of
+    the fp16 input's embedding and output tensors)."""
+    logs = sorted(log_dir.glob("quantize-own-*.log"))
+    if not logs:
+        if (RES / "bits_per_weight.csv").exists():  # resumed run without the logs
+            return pd.read_csv(RES / "bits_per_weight.csv")
+        raise FileNotFoundError(f"no quantize logs in {log_dir}; run the quantize step first")
+    rows, fb_rows, summary = [], [], {}
+    for log in logs:
+        name = log.stem.removeprefix("quantize-")
+        r = parse.quantize_log(log.read_text(encoding="utf-8"))
+        rows.append({"file": name, "bits_per_weight": r["bits_per_weight"],
+                     "fallback_tensors": len(r["fallbacks"])})
+        counts: dict[tuple[str, str], int] = {}
+        for _, req, got in r["fallbacks"]:
+            counts[(req, got)] = counts.get((req, got), 0) + 1
+        fb_rows += [{"file": name, "requested_type": req, "fallback_type": got, "tensors": n}
+                    for (req, got), n in sorted(counts.items())]
+        if not summary:  # every log lists the same fp16 input tensors
+            shapes = r["shapes"]
+            n = {k: math.prod(v) for k, v in shapes.items()}
+            total = sum(n.values())
+            emb, out = n.get("token_embd.weight", 0), n.get("output.weight", 0)
+            summary = {"llama_cpp_build": r["build"], "llama_cpp_commit": r["commit"],
+                       "input_tensors": len(n), "input_weights": total,
+                       "token_embd_shape": shapes.get("token_embd.weight"),
+                       "token_embd_weights": emb, "output_weights": out,
+                       "token_embd_share": emb / total,
+                       "token_embd_plus_output_share": (emb + out) / total}
+    RES.mkdir(parents=True, exist_ok=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(RES / "bits_per_weight.csv", index=False, lineterminator="\n")
+    pd.DataFrame(fb_rows).to_csv(RES / "fallback_types.csv", index=False, lineterminator="\n")
+    with open(RES / "quantize_summary.json", "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(summary, indent=2) + "\n")
+    return df
 
 
 # ---------------------------------------------------------------- quality

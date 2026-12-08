@@ -34,3 +34,12 @@ def test_missing_summary_raises():
         parse.kl_divergence("no summary here")
     with pytest.raises(ValueError):
         parse.perplexity("")
+
+
+def test_quantize_log():
+    # lines copied from a llama-quantize log
+    r = parse.quantize_log((FIX / "quantize.txt").read_text(encoding="utf-8"))
+    assert (r["build"], r["commit"]) == ("12909", "04586184c")
+    assert r["bits_per_weight"] == pytest.approx(5.1953)
+    assert [f[2] for f in r["fallbacks"]] == ["q4_0", "q5_0"]
+    assert r["shapes"] == {"output.weight": [896, 151936], "output_norm.weight": [896]}
